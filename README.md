@@ -164,6 +164,48 @@ while using slightly fewer parameters.
 - [Implementation](experiments/exp2_swiglu/)
 - [Best checkpoint](runs/exp2_swiglu/best.pt)
 
+### Reproducing the Experimental Results
+
+The root-level `model_refined.py` and `model_refined_config.py`
+contain the final Experiment 2 implementation. The implementation
+and configuration for each experiment are also stored separately
+under `experiments/`.
+
+Run the following commands from the repository root using Python 3.12.
+
+#### Experiment 1 — Pre-LN + GELU
+
+Experiment 1 uses a GELU-based MLP, whereas the final model uses
+SwiGLU. To load the correct architecture, the following commands
+prioritize the archived Experiment 1 implementation.
+
+```bash
+# Training
+PYTHONPATH="$PWD/experiments/exp1_preln:$PWD:$PYTHONPATH" \
+python -P train.py --module model_refined --out runs/exp1_preln --device auto
+
+# Validation
+PYTHONPATH="$PWD/experiments/exp1_preln:$PWD:$PYTHONPATH" \
+python -P evaluate.py --checkpoint runs/exp1_preln/best.pt --split val
+
+# Test
+PYTHONPATH="$PWD/experiments/exp1_preln:$PWD:$PYTHONPATH" \
+python -P evaluate.py --checkpoint runs/exp1_preln/best.pt --split test
+```
+
+#### Experiment 2 — Pre-LN + SwiGLU
+
+```bash
+# Training
+python train.py --module model_refined --out runs/exp2_swiglu --device auto
+
+# Validation
+python evaluate.py --checkpoint runs/exp2_swiglu/best.pt --split val
+
+# Test
+python evaluate.py --checkpoint runs/exp2_swiglu/best.pt --split test
+```
+
 **Evaluation:** Up to 20 additional points will be awarded based on a qualitative assessment of your work, considering the improvement in validation PPL, the variety and depth of the methods attempted, the quality of implementation, and the explanation and analysis of results. A lower PPL alone does not guarantee full credit. Meaningful attempts that do not improve PPL will also be considered.
 
 ## 5. Submit
