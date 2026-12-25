@@ -134,9 +134,35 @@ Keep the optional model within 5M parameters and use the same dataset and evalua
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
 | Baseline (Post-LN + GELU) | 8.1753 | 8.0282 | 4,902,400 |
-| Experiment 1 (Pre-LN + GELU) | 6.8716 | 6.7472 | 4,902,912 |
+| Exp 1 (Pre-LN + GELU) | 6.8716 | 6.7472 | 4,902,912 |
+| Exp 2 (Pre-LN + SwiGLU) | 5.9715 | 5.9078 | 4,892,640 |
 
-Add rows as needed if you attempt this problem; otherwise, you may omit this table. Make a separate, meaningful commit for each improvement or experiment, and push your changes to GitHub as you work.
+### Experiment 1 — Pre-Layer Normalization
+
+The first experiment replaced Post-Layer Normalization
+with Pre-Layer Normalization and added a final LayerNorm
+before the unembedding layer.
+
+Validation perplexity decreased from 8.1753 to 6.8716,
+representing a 15.95% reduction.
+
+- [Implementation](experiments/exp1_preln/)
+- [Best checkpoint](runs/exp1_preln/best.pt)
+
+### Experiment 2 — SwiGLU
+
+The second experiment retained Pre-Layer Normalization
+and replaced the GELU-based feedforward network with
+SwiGLU. The hidden dimension was reduced from 1024 to
+680 to maintain a comparable parameter budget.
+
+The final model achieved a validation perplexity of
+5.9715 and a test perplexity of 5.9078, reducing
+validation perplexity by 26.96% relative to the baseline
+while using slightly fewer parameters.
+
+- [Implementation](experiments/exp2_swiglu/)
+- [Best checkpoint](runs/exp2_swiglu/best.pt)
 
 **Evaluation:** Up to 20 additional points will be awarded based on a qualitative assessment of your work, considering the improvement in validation PPL, the variety and depth of the methods attempted, the quality of implementation, and the explanation and analysis of results. A lower PPL alone does not guarantee full credit. Meaningful attempts that do not improve PPL will also be considered.
 
