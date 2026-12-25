@@ -133,8 +133,8 @@ Keep the optional model within 5M parameters and use the same dataset and evalua
 
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] |
-| Your experiment | [TODO] | [TODO] |
+| Baseline (Post-LN + GELU) | 8.1753 | 8.0282 | 4,902,400 |
+| Experiment 1 (Pre-LN + GELU) | 6.8716 | 6.7472 | 4,902,912 |
 
 Add rows as needed if you attempt this problem; otherwise, you may omit this table. Make a separate, meaningful commit for each improvement or experiment, and push your changes to GitHub as you work.
 
