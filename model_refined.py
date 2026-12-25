@@ -62,6 +62,18 @@ class CausalSelfAttention(nn.Module):
         out = out.transpose(1, 2).reshape(batch_size, length, embedding_size)
         return self.resid_dropout(self.c_proj(out))
 
+class SwiGLU(nn.Module):
+    def __init__(self, config):
+        super().__init__()
+        width = config.swiglu_width
+        self.gate = nn.Linear(config.n_embd, width)
+        self.up = nn.Linear(config.n_embd, width)
+        self.c_proj = nn.Linear(width, config.n_embd)
+        self.dropout = nn.Dropout(config.dropout)
+
+    def forward(self, x):
+        hidden = F.silu(self.gate(x)) * self.up(x)
+        return self.dropout(self.c_proj(hidden))
 
 class MLP(nn.Module):
     def __init__(self, config):
@@ -81,7 +93,7 @@ class Block(nn.Module):
         self.ln_1 = nn.LayerNorm(config.n_embd, eps=1e-5)
         self.attn = CausalSelfAttention(config)
         self.ln_2 = nn.LayerNorm(config.n_embd, eps=1e-5)
-        self.mlp = MLP(config)
+        self.mlp = SwiGLU(config)
 
     def forward(self, x):
         """Transformer block."""
