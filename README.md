@@ -133,9 +133,9 @@ Keep the optional model within 5M parameters and use the same dataset and evalua
 
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
-| Baseline (Post-LN + GELU) | 8.1753 | 8.0282 | 4,902,400 |
-| Exp 1 (Pre-LN + GELU) | 6.8716 | 6.7472 | 4,902,912 |
-| Exp 2 (Pre-LN + SwiGLU) | 5.9715 | 5.9078 | 4,892,640 |
+| Baseline (Post-LN + GELU) | 8.1753 | 4,902,400 |
+| Exp 1 (Pre-LN + GELU) | 6.8716 | 4,902,912 |
+| Exp 2 (Pre-LN + SwiGLU) | 5.9715 | 4,892,640 |
 
 ### Experiment 1 — Pre-Layer Normalization
 
